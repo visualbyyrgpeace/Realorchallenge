@@ -110,7 +110,7 @@ dialog{overscroll-behavior:contain}
 #kind{display:none}
 main{display:flex;flex-direction:column;padding:12px 18px clamp(24px,8dvh,68px)}
 header{flex:none;margin-bottom:22px}
-#stage{flex:1 1 0;min-height:0;width:min(84vw,340px);height:auto;max-height:min(540px,138vw);margin:auto}
+#stage{flex:1 1 0;min-height:0;width:min(72vw,300px);height:auto;max-height:min(440px,112vw);margin:auto}
 #card{position:absolute;inset:0;height:auto}
 #bar{flex:none;margin-top:26px;margin-bottom:4px}
 </style>
@@ -131,7 +131,7 @@ const $=id=>document.getElementById(id);
 const el=(t,text,on,cls)=>{const e=document.createElement(t);if(text)e.textContent=text;if(on)e.onclick=on;if(cls)e.className=cls;return e};
 const pick=a=>a[Math.random()*a.length|0];
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let players=[],turn=0,used={},drawn=null,busy=false,minis=true;
+let players=[],turn=0,used={},drawn=null,busy=false,minis=true,since=0;
 try{players=JSON.parse(localStorage.getItem("tht-players"))||[]}catch(e){}
 const save=()=>{try{localStorage.setItem("tht-players",JSON.stringify(players))}catch(e){}};
 const me=()=>players[turn%players.length];
@@ -150,7 +150,7 @@ function next(){if(busy)return;lock();idle()}
 function draw(type){
  if(busy||drawn)return;lock();
  const who=players.length?me():"";
- const kind=minis&&Math.random()<.2?"m":type;
+ const kind=minis&&++since>5&&Math.random()<.1?(since=0,"m"):type;
  const app=kind==="m"&&Math.random()<.3?pick(["spy","singer"]):"";
  let q,sub="",duo=null;
  if(app){q=app==="spy"?"Ai là gián điệp?":"Đoán tên ca sĩ";sub=app==="spy"?"Cả nhóm cùng chơi":"Hai người đấu với nhau"}
